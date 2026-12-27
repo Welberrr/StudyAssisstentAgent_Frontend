@@ -1,13 +1,13 @@
 <div class="chat-layout">
   <header class="chat-header">
     <div class="chat-title">
-      <i class="pi pi-graduation-cap"></i>
+      <mat-icon>school</mat-icon>
       <h1>Tutor de Estudos</h1>
     </div>
 
-    <button type="button" pButton severity="secondary">
-      <i class="pi pi-moon"></i>
-      <span>Tema</span>
+    <button type="button" matButton="outlined">
+      <mat-icon>dark_mode</mat-icon>
+      Tema
     </button>
   </header>
 
@@ -21,27 +21,34 @@
 
   <footer class="chat-footer">
     <div class="chat-input-container">
-      <input
-        type="text"
-        pInputText
-        [ngModel]="userInput()"
-        (ngModelChange)="userInput.set($event)"
-        (keyup.enter)="sendMessage()"
-        placeholder="Digite sua mensagem..."
-      />
+      <mat-form-field
+        class="chat-input-field"
+        appearance="outline"
+        subscriptSizing="dynamic"
+      >
+        <input
+          matInput
+          type="text"
+          [ngModel]="userInput()"
+          (ngModelChange)="userInput.set($event)"
+          (keyup.enter)="sendMessage()"
+          placeholder="Digite sua mensagem..."
+        />
+      </mat-form-field>
 
       <button
         type="button"
-        pButton
+        matButton="filled"
+        class="send-button"
         (click)="sendMessage()"
         [disabled]="isLoading()"
       >
         @if (isLoading()) {
-          <i class="pi pi-spin pi-spinner"></i>
+          <mat-progress-spinner mode="indeterminate" [diameter]="18" />
         } @else {
-          <i class="pi pi-send"></i>
+          <mat-icon>send</mat-icon>
         }
-        <span>Enviar</span>
+        Enviar
       </button>
     </div>
   </footer>
