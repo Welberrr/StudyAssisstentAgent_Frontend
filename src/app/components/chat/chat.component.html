@@ -1,15 +1,16 @@
 @for (msg of messages(); track $index) {
-  <div [innerHTML]="renderMarkdown(msg.content)"></div>
+<div [innerHTML]="renderMarkdown(msg.content)"></div>
 }
 
 <div>
-  <input
-    type="text"
-    [ngModel]="userInput()"
-    (ngModelChange)="userInput.set($event)"
-    (keyup.enter)="sendMessage()"
-    placeholder="Digite sua mensagem..."
-  />
-  <p-button icon="pi pi-send" (onClick)="sendMessage()" [loading]="isLoading()" label="Enviar">
-  </p-button>
+  <input type="text" [ngModel]="userInput()" (ngModelChange)="userInput.set($event)" (keyup.enter)="sendMessage()"
+    placeholder="Digite sua mensagem..." />
+  <button type="button" pButton (click)="sendMessage()" [disabled]="isLoading()">
+    @if (isLoading()) {
+    <i class="pi pi-spin pi-spinner"></i>
+    } @else {
+    <i class="pi pi-send"></i>
+    }
+    <span>Enviar</span>
+  </button>
 </div>
