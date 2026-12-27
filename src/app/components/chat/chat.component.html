@@ -1,16 +1,59 @@
-@for (msg of messages(); track $index) {
-  <div [innerHTML]="renderMarkdown(msg.content)"></div>
-}
+<div class="chat-layout">
+  <header class="chat-header">
+    <div class="chat-title">
+      <mat-icon>school</mat-icon>
+      <h1>Tutor de Estudos</h1>
+    </div>
 
-<div>
-  <input
-    type="text"
-    [ngModel]="userInput()"
-    (ngModelChange)="userInput.set($event)"
-    (keyup.enter)="sendMessage()"
-    placeholder="Digite sua mensagem..."
-  />
-  <button (click)="sendMessage()" [disabled]="isLoading()">
-    Enviar
-  </button>
+    <button type="button" matButton="outlined">
+      <mat-icon>dark_mode</mat-icon>
+      Tema
+    </button>
+  </header>
+
+  <main class="chat-messages" #messagesContainer>
+    <div class="chat-messages-container">
+      @for (msg of messages(); track $index) {
+      <div class="message-row" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
+        <div class="message-bubble">
+          <div class="message-content" [innerHTML]="renderMarkdown(msg.content)"></div>
+          <span class="message-time">{{ msg.timestamp | date: 'HH:mm' }}</span>
+        </div>
+      </div>
+      }
+
+      @if (isLoading()) {
+      <div class="message-row assistant" role="status" aria-live="polite">
+        <div class="message-bubble typing-bubble">
+          <span class="typing-label">Tutor pensando</span>
+          <span class="typing-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </div>
+      </div>
+      }
+    </div>
+  </main>
+
+  <footer class="chat-footer">
+    <div class="chat-input-container">
+      <mat-form-field class="chat-input-field" appearance="outline" subscriptSizing="dynamic">
+        <textarea matInput rows="1" cdkTextareaAutosize cdkAutosizeMinRows="1" cdkAutosizeMaxRows="5"
+          [ngModel]="userInput()" (ngModelChange)="userInput.set($event)" (keydown)="onKeyDown($event)"
+          placeholder="Digite sua mensagem...">
+        </textarea>
+      </mat-form-field>
+
+      <button type="button" matButton="filled" class="send-button" (click)="sendMessage()" [disabled]="isLoading()">
+        @if (isLoading()) {
+        <mat-progress-spinner mode="indeterminate" [diameter]="18" />
+        } @else {
+        <mat-icon>send</mat-icon>
+        }
+        Enviar
+      </button>
+    </div>
+  </footer>
 </div>
