@@ -27,18 +27,19 @@
   <footer class="chat-footer">
     <div class="chat-input-container">
       <mat-form-field class="chat-input-field" appearance="outline" subscriptSizing="dynamic">
-        <input matInput type="text" [ngModel]="userInput()" (ngModelChange)="userInput.set($event)"
-          (keyup.enter)="sendMessage()" placeholder="Digite sua mensagem..." />
+        <textarea matInput rows="1" cdkTextareaAutosize cdkAutosizeMinRows="1" cdkAutosizeMaxRows="5"
+          [ngModel]="userInput()" (ngModelChange)="userInput.set($event)" (keydown)="onKeyDown($event)" placeholder="Digite sua mensagem...">
+        </textarea>
       </mat-form-field>
 
-      <button type="button" matButton="filled" class="send-button" (click)="sendMessage()" [disabled]="isLoading()">
-        @if (isLoading()) {
-        <mat-progress-spinner mode="indeterminate" [diameter]="18" />
-        } @else {
-        <mat-icon>send</mat-icon>
-        }
-        Enviar
-      </button>
+        <button type="button" matButton="filled" class="send-button" (click)="sendMessage()" [disabled]="isLoading()">
+          @if (isLoading()) {
+          <mat-progress-spinner mode="indeterminate" [diameter]="18" />
+          } @else {
+          <mat-icon>send</mat-icon>
+          }
+          Enviar
+        </button>
     </div>
   </footer>
 </div>

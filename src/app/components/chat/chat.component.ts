@@ -10,6 +10,7 @@ import { marked } from 'marked';
 import { ChatService } from '../../http.services/chat.service';
 import { ChatMessage } from '../../models/chat-message.model';
 import { DatePipe } from '@angular/common';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 
 @Component({
   imports: [
@@ -19,7 +20,8 @@ import { DatePipe } from '@angular/common';
     MatIcon,
     MatInput,
     MatProgressSpinner,
-    DatePipe
+    DatePipe,
+    CdkTextareaAutosize
   ],
   selector: 'app-chat',
   styleUrl: './chat.component.scss',
@@ -34,7 +36,7 @@ export class Chat {
   userInput = signal('');
 
   renderMarkdown(content: string): SafeHtml {
-    const html = marked.parse(content, { async: false }) as string;
+    const html = marked.parse(content, { async: false, breaks: true }) as string;
     return this.sanitizer.bypassSecurityTrustHtml(html);
   }
 
@@ -73,5 +75,12 @@ export class Chat {
         this.isLoading.set(false);
       },
     });
+  }
+
+  onKeyDown(event: KeyboardEvent){
+    if (event.key ===  'Enter' && !event.shiftKey){
+      event.preventDefault()
+      this.sendMessage()
+    }
   }
 }
