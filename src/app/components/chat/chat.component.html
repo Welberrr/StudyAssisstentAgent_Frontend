@@ -10,7 +10,6 @@
     (keyup.enter)="sendMessage()"
     placeholder="Digite sua mensagem..."
   />
-  <button (click)="sendMessage()" [disabled]="isLoading()">
-    Enviar
-  </button>
+  <p-button icon="pi pi-send" (onClick)="sendMessage()" [loading]="isLoading()" label="Enviar">
+  </p-button>
 </div>

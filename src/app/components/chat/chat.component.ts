@@ -4,9 +4,10 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { marked } from 'marked';
 import { ChatService } from '../../http.services/chat.service';
 import { ChatMessage } from '../../models/chat-message.model';
+import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, ButtonDirective, ButtonIcon, ButtonLabel],
   selector: 'app-chat',
   styleUrl: './chat.component.scss',
   templateUrl: './chat.component.html',
