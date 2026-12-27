@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --app-bg: var(--p-surface-50);
+  --app-surface: var(--p-surface-0);
+}
+
+html.app-dark {
+  --app-bg: var(--p-surface-950);
+  --app-surface: var(--p-surface-900);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--p-text-color);
+}
