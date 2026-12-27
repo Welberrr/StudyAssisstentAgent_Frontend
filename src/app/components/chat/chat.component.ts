@@ -9,6 +9,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { marked } from 'marked';
 import { ChatService } from '../../http.services/chat.service';
 import { ChatMessage } from '../../models/chat-message.model';
+import { DatePipe } from '@angular/common';
 
 @Component({
   imports: [
@@ -18,6 +19,7 @@ import { ChatMessage } from '../../models/chat-message.model';
     MatIcon,
     MatInput,
     MatProgressSpinner,
+    DatePipe
   ],
   selector: 'app-chat',
   styleUrl: './chat.component.scss',
