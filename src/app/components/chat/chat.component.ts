@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MatButton } from '@angular/material/button';
@@ -34,6 +34,23 @@ export class Chat {
   messages = signal<ChatMessage[]>([]);
   isLoading = signal(false);
   userInput = signal('');
+
+  messagesContainer = viewChild<ElementRef<HTMLElement>>('messagesContainer');
+
+  constructor() {
+    afterRenderEffect(() => {
+      this.messages();
+      this.isLoading();
+
+      const container = this.messagesContainer()?.nativeElement;
+      if (container) {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: 'smooth',
+        });
+      }
+    });
+  }
 
   renderMarkdown(content: string): SafeHtml {
     const html = marked.parse(content, { async: false, breaks: true }) as string;

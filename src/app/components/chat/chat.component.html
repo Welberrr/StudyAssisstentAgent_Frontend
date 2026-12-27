@@ -11,7 +11,7 @@
     </button>
   </header>
 
-  <main class="chat-messages">
+  <main class="chat-messages" #messagesContainer>
     <div class="chat-messages-container">
       @for (msg of messages(); track $index) {
       <div class="message-row" [class.user]="msg.role === 'user'" [class.assistant]="msg.role === 'assistant'">
