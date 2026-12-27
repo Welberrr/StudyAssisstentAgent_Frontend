@@ -1,16 +1,18 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { marked } from 'marked';
 import { ChatService } from '../../http.services/chat.service';
 import { ChatMessage } from '../../models/chat-message.model';
 import { ButtonDirective } from 'primeng/button';
+import { InputText } from 'primeng/inputtext';
 
 @Component({
-  imports: [FormsModule, ButtonDirective],
+  imports: [FormsModule, ButtonDirective, InputText],
   selector: 'app-chat',
   styleUrl: './chat.component.scss',
   templateUrl: './chat.component.html',
+  standalone: true
 })
 export class Chat {
   private chatService = inject(ChatService);
